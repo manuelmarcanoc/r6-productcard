@@ -1,0 +1,131 @@
+/* --- Diseño base (Mobile First) --- */
+.product-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 100%;
+  margin: 0 0 30px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Imagen --- */
+.product-image {
+  background-color: #f1f3f8;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Información --- */
+.product-info {
+  padding: 22px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 15px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- Textos --- */
+.product-title {
+  font-size: 1.6em;
+  color: #002855;
+  margin: 0;
+  border-bottom: 2px solid #b0c4de;
+  padding-bottom: 5px;
+}
+
+.product-description {
+  color: #444;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+/* --- Precios --- */
+.current-price {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #1a73e8;
+}
+
+.old-price {
+  font-size: 1em;
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* --- Sección de precios (Flexbox) --- */
+.product-price-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.product-price-section .spacer {
+  flex-grow: 1;
+}
+
+.discount-tag {
+  background-color: #34a853;
+  color: white;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Botón --- */
+.add-to-cart-btn {
+  align-self: end;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #1a73e8, #42b6f5);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.add-to-cart-btn:hover:not([disabled]) {
+  background: linear-gradient(135deg, #155ab5, #2da9e3);
+  transform: scale(1.05);
+}
+
+/* --- Producto agotado --- */
+.product-card--sold-out {
+  filter: grayscale(100%);
+  opacity: 0.65;
+}
+
+.add-to-cart-btn[disabled] {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* --- Vista Desktop --- */
+@media (min-width: 601px) {
+  .product-card {
+    grid-template-columns: 280px 1fr;
+    max-width: 850px;
+    margin: 40px auto;
+  }
+
+  .product-info {
+    padding: 25px;
+  }
+}
